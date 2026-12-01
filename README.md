@@ -9,7 +9,7 @@ installs as a PWA (no Xcode needed on iPhone).
 ```bash
 npm start          # serves ./public on http://localhost:8080
 # or: python3 -m http.server 8080 -d public
-npm test           # 73 unit tests (physics, money rules, orders, flight, save, PWA)
+npm test           # 75 unit tests (physics, money rules, orders, flight, save, PWA)
 ```
 
 It uses ES modules, so open it through a server (above), not by double-clicking the file.

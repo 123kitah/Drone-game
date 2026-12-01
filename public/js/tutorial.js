@@ -24,7 +24,7 @@ export function createTutorial() {
       id: 'throttle', focus: 'throttle',
       title: 'Set your speed',
       text: (t) => key(t, 'Press 3 to set the throttle to 75%.', 'Tap 75% in the speed bar.'),
-      why: 'More speed gets you there sooner but drains the battery much faster.',
+      why: 'Faster = more battery per km. The ECO speed (50%) flies furthest on one battery. The 🔋 number at the top shows how far you can still go.',
       done: (f) => f.throttle >= 0.75,
     },
     {

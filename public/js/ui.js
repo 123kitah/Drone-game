@@ -11,6 +11,8 @@ import { fmtCoins, fmtKm, fmtClock, compassName } from './math.js';
 import { rankOf, starsFor, nextStarIn, totalStars, maxStars, missionText, RANKS } from './progress.js';
 
 const CONDITION_ICON = { rain: '🌧️', storm: '⛈️' };
+// Longest range any drone can reach (all packs fitted): the end of the Range bar.
+const MAX_RANGE_KM = Math.max(...DRONES.map((d) => d.rangeKm * eco.packRangeFactor(d.maxPacks)));
 
 export function createUI({ root, modalRoot, app }) {
   let render = () => {};
@@ -258,7 +260,7 @@ export function createUI({ root, modalRoot, app }) {
       h('p', { class: 'muted' }, drone.tagline),
       owned ? statBar('Condition', owned.condition / 100, `${Math.round(owned.condition)}%`) : null,
       statBar('Speed', real.speedKmh / 110, `${Math.round(real.speedKmh)} km/h`),
-      statBar('Range', real.rangeKm / 150, `${Math.round(real.rangeKm)} km`),
+      statBar('Range', real.rangeKm / MAX_RANGE_KM, `${Math.round(real.rangeKm)} km`),
       statBar('Payload', real.payloadKg / 25, `${real.payloadKg} kg`),
       statBar('Wind', (1 - drone.windSens) / 0.65, drone.windSens > 0.8 ? 'weak' : drone.windSens > 0.5 ? 'ok' : 'strong'),
       h('p', { class: 'fine' }, `🔋 Packs: ${owned ? `${owned.packs} of ` : 'up to '}${drone.maxPacks} · ☀️ Solar: ${solarText} · full charge ${real.chargeFull} 🪙`),

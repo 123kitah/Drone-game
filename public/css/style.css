@@ -177,6 +177,10 @@ button.card:hover:not(:disabled) { border-color: var(--accent); transform: trans
 .throttle span { font-size: 10px; letter-spacing: 0.08em; color: var(--muted); padding: 0 4px; }
 .throttle button { padding: 6px 10px; border-radius: 99px; font-size: 13px; }
 .throttle button.on { background: var(--accent); color: #05231f; border-color: var(--accent); font-weight: 800; }
+.throttle button.eco::after { content: ' ECO'; font-size: 9px; font-weight: 800; color: var(--green); }
+.throttle button.eco.on::after { color: #05231f; }
+.hud-objective .range { color: var(--green); font-size: 13px; }
+.hud-objective .range.low { color: var(--danger); font-weight: 700; }
 .alt-buttons { display: none; position: absolute; right: calc(var(--safe-r) + 22px); bottom: calc(var(--safe-b) + 126px); flex-direction: column; gap: 10px; }
 .alt-buttons button { width: 62px; height: 62px; font-size: 22px; border-radius: 50%; background: rgba(10, 16, 32, 0.8); touch-action: none; }
 .action { position: absolute; right: calc(var(--safe-r) + 16px); bottom: calc(var(--safe-b) + 14px); min-width: 130px; height: 70px; border-radius: 35px; font-size: 18px; font-weight: 800; background: rgba(10, 16, 32, 0.85); color: var(--muted); pointer-events: auto; touch-action: manipulation; }

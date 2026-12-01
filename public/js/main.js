@@ -2,19 +2,19 @@
 // the HUD, the sound and the renderer. Rules live elsewhere; this file only
 // decides what happens next.
 
-import { LEVELS, KMH_TO_MS, TUNING } from './config.js';
+import { LEVELS, KMH_TO_MS, TUNING, TIME_SCALE } from './config.js';
 import { createStore } from './store.js';
 import * as eco from './economy.js';
 import { buildWorld } from './world.js';
 import { generateOrders, tutorialOrder, computeReward, pickNextJob, planJob } from './orders.js';
-import { createFlight, stepFlight, drainEvents, checkAction, objectiveOf, speedKmh, abortFlight, isLanded, atDepot, callSwap } from './flight.js';
-import { windAltitudeFactor, packStatus } from './physics.js';
+import { createFlight, stepFlight, drainEvents, checkAction, objectiveOf, speedKmh, abortFlight, isLanded, atDepot, callSwap, isCarrying } from './flight.js';
+import { windAltitudeFactor, packStatus, batteryReach, ecoThrottle } from './physics.js';
 import { createTutorial, pickTip } from './tutorial.js';
 import { createInput } from './input.js';
 import { createAudio } from './audio.js';
 import { createRenderer } from './render.js';
 import { createUI } from './ui.js';
-import { fmtKm } from './math.js';
+import { fmtKm, fmtClock, dist } from './math.js';
 import { rankOf, xpForDelivery, recordDelivery, sanitizeMissions, starsFor, nextStarIn } from './progress.js';
 
 const $ = (id) => document.getElementById(id);
@@ -191,7 +191,7 @@ function resultView() {
 const hud = {
   speed: $('hud-speed'), alt: $('hud-alt'), batt: $('hud-battery'), battFill: $('hud-battery-fill'),
   swap: $('btn-swap'), wind: $('hud-wind'), windArrow: $('hud-wind-arrow'), coins: $('hud-coins'),
-  objLabel: $('hud-obj-label'), objDist: $('hud-obj-dist'), action: $('btn-action'), hint: $('hud-hint'),
+  objLabel: $('hud-obj-label'), objDist: $('hud-obj-dist'), range: $('hud-range'), action: $('btn-action'), hint: $('hud-hint'),
   toast: $('hud-toast'), tip: $('hud-tip'), tipTitle: $('tip-title'), tipText: $('tip-text'),
   coach: $('hud-coach'), coachStep: $('coach-step'), coachTitle: $('coach-title'), coachText: $('coach-text'), coachWhy: $('coach-why'),
   throttles: [...document.querySelectorAll('[data-throttle]')],
@@ -371,6 +371,7 @@ function updateHud(f) {
   const d = Math.hypot(f.x - obj.place.x, f.y - obj.place.y);
   hud.objLabel.textContent = obj.label;
   hud.objDist.textContent = `${fmtKm(d)} km`;
+  updateRange(f, obj, d);
 
   const check = checkAction(f);
   hud.action.textContent = check.label;
@@ -385,6 +386,23 @@ function updateHud(f) {
 
   if (performance.now() > game.toastUntil) hud.toast.classList.add('hidden');
   if (game.tipUntil && performance.now() > game.tipUntil) { hud.tip.classList.add('hidden'); game.tipUntil = 0; }
+}
+
+// "How far can I still go?" next to "how far do I need to go?". Turns red
+// when the battery cannot reach the target and then get home.
+function updateRange(f, obj, toTarget) {
+  const reach = batteryReach(f.drone, {
+    battery: f.battery,
+    airSpeed: Math.hypot(f.airX, f.airY),
+    groundSpeed: Math.hypot(f.groundX, f.groundY),
+    loadKg: isCarrying(f) ? f.order.weight : 0,
+    level: f.level,
+  });
+  const needed = toTarget + (obj.kind === 'depot' ? 0 : dist(obj.place, f.world.depot));
+  hud.range.textContent = reach.meters == null
+    ? `🔋 ${fmtClock(reach.seconds / TIME_SCALE)} of hovering left`
+    : `🔋 ≈ ${fmtKm(reach.meters)} km left at this speed`;
+  hud.range.classList.toggle('low', reach.meters != null && reach.meters < needed);
 }
 
 function updateSwapButton(f) {
@@ -471,6 +489,12 @@ addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') $('hud')
 if (matchMedia('(pointer: coarse)').matches) $('hud').classList.add('touch-ui');
 addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvent = e; ui.refresh(); });
 addEventListener('appinstalled', () => { installEvent = null; ui.refresh(); });
+
+// Mark the throttle setting that flies furthest on one battery.
+const ecoSpeed = ecoThrottle();
+const ecoButton = hud.throttles.reduce((best, b) => (Math.abs(b.dataset.throttle - ecoSpeed) < Math.abs(best.dataset.throttle - ecoSpeed) ? b : best));
+ecoButton.classList.add('eco');
+ecoButton.title = 'ECO: flies furthest on one battery';
 
 renderer.resize();
 ui.showTitle();

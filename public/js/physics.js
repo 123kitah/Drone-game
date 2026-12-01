@@ -58,6 +58,19 @@ export function drainPerSimSecond(drone, { airSpeed, loadKg = 0, vertical = 0, l
   return cruiseDrainPerSec(drone) * (hover + (1 - hover) * speedFraction ** 2) * load * climb * solar * weatherOf(level).drain;
 }
 
+// The throttle that flies furthest per % of battery in calm air. It minimises
+// drain per metre, (hover + (1 - hover) f^2) / f, which is lowest at
+// f = sqrt(hover / (1 - hover)) - about 42% with the default tuning.
+export const ecoThrottle = () => Math.sqrt(TUNING.hoverDrain / (1 - TUNING.hoverDrain));
+
+// How long the battery lasts at the current speed and load (simulated
+// seconds), and how far that gets you over the ground (metres; null when
+// hovering, because "distance left" means nothing when you are not moving).
+export function batteryReach(drone, { battery, airSpeed, groundSpeed, loadKg = 0, level }) {
+  const seconds = battery / drainPerSimSecond(drone, { airSpeed, loadKg, level });
+  return { seconds, meters: groundSpeed > 1 ? seconds * groundSpeed : null };
+}
+
 // Packs are used one after another. Battery is stored as % of ALL packs;
 // this says which pack is in use (1 = first) and how full that pack is.
 export function packStatus(battery, packs) {

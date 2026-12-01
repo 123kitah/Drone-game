@@ -128,7 +128,7 @@ test('a crash costs condition, not coins', () => {
 test('a damaged drone is slower, flies shorter, sells for less and can be grounded', () => {
   const save = withState({ coins: 0, owned: { sparrow: { battery: 100, condition: 100, packs: 1, solar: false }, falcon: { battery: 100, condition: 20, packs: 1, solar: false } }, active: 'falcon' });
   const worn = E.effectiveDrone(save, 'falcon');
-  assert.ok(worn.speedKmh < 62 && worn.rangeKm < 11);
+  assert.ok(worn.speedKmh < DRONES[2].speedKmh && worn.rangeKm < DRONES[2].rangeKm);
   assert.ok(E.tradeInValue(DRONES[2], { condition: 20, packs: 1, solar: false }) < E.tradeInValue(DRONES[2], { condition: 100, packs: 1, solar: false }));
   assert.equal(E.canSell(save, 'falcon').value, E.tradeInValue(DRONES[2], save.owned.falcon));
   assert.equal(E.isGrounded(save, 'falcon'), true);

@@ -84,12 +84,12 @@ export const TUNING = Object.freeze({
 // maxPacks = battery packs it can carry. solarMount: 'none' (too small for a useful
 // panel), 'optional' (can be fitted in the hangar) or 'builtin' (comes with one).
 export const DRONES = Object.freeze([
-  { id: 'sparrow', name: 'Sparrow', tagline: 'Starter. Light parcels, short hops.', color: '#8be9fd', price: 0, speedKmh: 36, rangeKm: 6, payloadKg: 1, windSens: 1.0, chargeFull: 2, maxPacks: 2, solarMount: 'none' },
-  { id: 'kite', name: 'Kite', tagline: 'A bit faster, carries a laptop.', color: '#a6e22e', price: 400, speedKmh: 48, rangeKm: 10, payloadKg: 2, windSens: 0.85, chargeFull: 3, maxPacks: 2, solarMount: 'none' },
-  { id: 'falcon', name: 'Falcon', tagline: 'Good all-rounder for town runs.', color: '#ffd166', price: 1100, speedKmh: 62, rangeKm: 16, payloadKg: 4, windSens: 0.7, chargeFull: 5, maxPacks: 3, solarMount: 'optional' },
-  { id: 'osprey', name: 'Osprey', tagline: 'Heavy groceries, long distance.', color: '#ff9f5a', price: 2600, speedKmh: 78, rangeKm: 26, payloadKg: 8, windSens: 0.55, chargeFull: 8, maxPacks: 3, solarMount: 'optional' },
-  { id: 'condor', name: 'Condor', tagline: 'Cargo hauler. Shrugs off wind.', color: '#ff6b9d', price: 6000, speedKmh: 95, rangeKm: 40, payloadKg: 15, windSens: 0.45, chargeFull: 13, maxPacks: 4, solarMount: 'builtin' },
-  { id: 'atlas', name: 'Atlas', tagline: 'The flagship. Fast, huge, steady.', color: '#c792ea', price: 13000, speedKmh: 110, rangeKm: 60, payloadKg: 25, windSens: 0.35, chargeFull: 20, maxPacks: 4, solarMount: 'builtin' },
+  { id: 'sparrow', name: 'Sparrow', tagline: 'Starter. Light parcels, short hops.', color: '#8be9fd', price: 0, speedKmh: 36, rangeKm: 12, payloadKg: 1, windSens: 1.0, chargeFull: 2, maxPacks: 2, solarMount: 'none' },
+  { id: 'kite', name: 'Kite', tagline: 'A bit faster, carries a laptop.', color: '#a6e22e', price: 400, speedKmh: 48, rangeKm: 20, payloadKg: 2, windSens: 0.85, chargeFull: 3, maxPacks: 2, solarMount: 'none' },
+  { id: 'falcon', name: 'Falcon', tagline: 'Good all-rounder for town runs.', color: '#ffd166', price: 1100, speedKmh: 62, rangeKm: 32, payloadKg: 4, windSens: 0.7, chargeFull: 5, maxPacks: 3, solarMount: 'optional' },
+  { id: 'osprey', name: 'Osprey', tagline: 'Heavy groceries, long distance.', color: '#ff9f5a', price: 2600, speedKmh: 78, rangeKm: 52, payloadKg: 8, windSens: 0.55, chargeFull: 8, maxPacks: 3, solarMount: 'optional' },
+  { id: 'condor', name: 'Condor', tagline: 'Cargo hauler. Shrugs off wind.', color: '#ff6b9d', price: 6000, speedKmh: 95, rangeKm: 80, payloadKg: 15, windSens: 0.45, chargeFull: 13, maxPacks: 4, solarMount: 'builtin' },
+  { id: 'atlas', name: 'Atlas', tagline: 'The flagship. Fast, huge, steady.', color: '#c792ea', price: 13000, speedKmh: 110, rangeKm: 120, payloadKg: 25, windSens: 0.35, chargeFull: 20, maxPacks: 4, solarMount: 'builtin' },
 ]);
 
 // windDeg: direction the wind blows TOWARD (0 = east, 90 = south).

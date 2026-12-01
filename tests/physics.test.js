@@ -64,3 +64,19 @@ test('pack status: which pack is in use and how full it is', () => {
   assert.equal(b.inUse, 2);
   assert.ok(Math.abs(b.level - 80) < 1e-9);
 });
+
+test('ECO throttle really flies furthest per % of battery', () => {
+  const v = sparrow.speedKmh * KMH_TO_MS;
+  const perMetre = (f) => P.drainPerSimSecond(sparrow, { airSpeed: v * f, level: calm }) / (v * f);
+  const eco = P.ecoThrottle();
+  for (const f of [0.25, 0.5, 0.75, 1]) assert.ok(perMetre(eco) <= perMetre(f) + 1e-12);
+});
+
+test('battery reach: distance when moving, hover time when still', () => {
+  const v = sparrow.speedKmh * KMH_TO_MS;
+  const moving = P.batteryReach(sparrow, { battery: 100, airSpeed: v, groundSpeed: v, level: calm });
+  assert.ok(Math.abs(moving.meters - sparrow.rangeKm * 1000) < 1);
+  const hovering = P.batteryReach(sparrow, { battery: 50, airSpeed: 0, groundSpeed: 0, level: calm });
+  assert.equal(hovering.meters, null);
+  assert.ok(hovering.seconds > 0);
+});
