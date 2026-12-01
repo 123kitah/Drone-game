@@ -61,6 +61,13 @@ stateDiagram-v2
 6. **A drone with no room for solar was treated as having a panel**: the word `solar` meant "can take
    a panel" on the model ('none' is a non-empty, so truthy, string) and "panel fitted" on the owned
    drone. A physics test caught it. Fix: two names, `solarMount` (model) and `solar` (fitted, true/false).
+7. **Installed app would not open, but the link worked** (deployment bug): Cloudflare redirects
+   `/index.html` to `/`. The service worker had saved that redirect and served it when the app
+   launched at `index.html`; browsers refuse a saved redirect when opening a page. Fix: the app
+   starts at `./`, the page is cached as `./`, redirected answers are never cached, pages are
+   loaded network-first, and every deploy gets a new cache name so the broken cache is deleted.
+   A browser test replays the whole case: old version installed -> fix deployed -> app opens
+   online and offline.
 4. **Selling the only drone**: would leave the player with nothing. Fix: sell/trade-in rules in `economy.js`, with tests.
 
 ## Tools (Q5a)

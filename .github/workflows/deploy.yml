@@ -33,13 +33,13 @@ jobs:
         run: echo "::notice::Deploy skipped - add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repo secrets to enable it."
       - uses: actions/checkout@v4
         if: env.CLOUDFLARE_API_TOKEN != ''
-      # Every deploy gets its own offline cache name, so players always get fresh files.
-      - name: Stamp service worker build id
+      # Copies public/ to dist/ and gives the service worker a new cache name.
+      - name: Build
         if: env.CLOUDFLARE_API_TOKEN != ''
-        run: sed -i "s/__BUILD__/${GITHUB_SHA::8}/" public/sw.js
+        run: npm run build
       - uses: cloudflare/wrangler-action@v3
         if: env.CLOUDFLARE_API_TOKEN != ''
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy public --project-name=dronedash --branch=main
+          command: pages deploy dist --project-name=dronedash --branch=main

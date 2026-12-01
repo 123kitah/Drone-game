@@ -8,8 +8,9 @@ installs as a PWA (no Xcode needed on iPhone).
 
 ```bash
 npm start          # serves ./public on http://localhost:8080
+npm run build      # makes dist/, the folder to deploy
 # or: python3 -m http.server 8080 -d public
-npm test           # 75 unit tests (physics, money rules, orders, flight, save, PWA)
+npm test           # 77 unit tests (physics, money rules, orders, flight, save, PWA)
 ```
 
 It uses ES modules, so open it through a server (above), not by double-clicking the file.
@@ -80,12 +81,33 @@ tests/                 node --test, no browser needed
 
 "Pure" = no DOM, so it is tested without a browser.
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare)
 
-1. Create a Pages project named `dronedash` (or change the name in `.github/workflows/deploy.yml`).
-2. Add repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
-3. Push to `main`: tests run, then the site deploys. Until the secrets exist, the deploy step is
-   skipped with a notice (tests still run). Security headers (strict CSP) come from `public/_headers`.
+The site to upload is `dist/`, made by `npm run build`. The build copies `public/` and gives
+the service worker a new cache name per commit, so installed copies of the game update.
+
+**Cloudflare connected to the GitHub repo (Workers & Pages > your project > Settings > Build):**
+
+| Setting | Value |
+|---|---|
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+
+(On a Workers project, set the build command as above and point the static assets
+directory at `./dist`.)
+
+**Or deploy from GitHub Actions** (`.github/workflows/deploy.yml`): add the repo secrets
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Until they exist the deploy step is skipped
+with a notice (tests still run). Use one of the two ways, not both.
+
+Security headers (strict CSP) come from `public/_headers`.
+
+### Why the app opens at "./" (do not change this)
+
+Cloudflare redirects `/index.html` to `/`. A browser will not open a page from a saved redirect,
+so an installed app that starts at `index.html`, or a service worker that caches it, fails to
+launch even though the normal link works. The manifest starts at `./`, and the service worker
+caches the page as `./` and never stores redirected responses (tests check both).
 
 ## Security notes
 

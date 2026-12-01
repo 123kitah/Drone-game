@@ -6,6 +6,7 @@
   "description": "DroneDash Kampala - a drone delivery game (PWA)",
   "scripts": {
     "start": "npx --yes serve public -l 8080",
+    "build": "node scripts/build.mjs",
     "test": "node --test \"tests/*.test.js\""
   }
 }
