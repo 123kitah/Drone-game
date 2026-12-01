@@ -1,0 +1,11 @@
+{
+  "name": "dronedash-kampala",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DroneDash Kampala - a drone delivery game (PWA)",
+  "scripts": {
+    "start": "npx --yes serve public -l 8080",
+    "test": "node --test \"tests/*.test.js\""
+  }
+}

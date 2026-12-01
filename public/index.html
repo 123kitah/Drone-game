@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>DroneDash Kampala</title>
+  <meta name="description" content="Fly delivery drones over Kampala. Skip the traffic, earn coins, upgrade your drone.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="DroneDash">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="stage" aria-label="Game view"></canvas>
+
+    <!-- Heads-up display, only visible while flying -->
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <button id="btn-pause" class="icon-btn" aria-label="Pause">⏸</button>
+        <div class="stat"><span class="stat-label">SPEED</span><span class="stat-val"><b id="hud-speed">0</b> km/h</span></div>
+        <div class="stat"><span class="stat-label">ALTITUDE</span><span class="stat-val"><b id="hud-alt">0</b> m</span></div>
+        <div class="stat battery">
+          <span class="stat-label">BATTERY <b id="hud-battery">100%</b></span>
+          <div class="batt-row">
+            <div class="meter"><div id="hud-battery-fill" class="meter-fill"></div></div>
+            <button id="btn-swap" class="swap-btn" aria-label="Battery swap">🔋 Swap</button>
+          </div>
+        </div>
+        <div class="stat"><span class="stat-label">WIND</span><span class="stat-val"><span id="hud-wind-arrow" class="wind-arrow">➤</span> <b id="hud-wind">0 km/h</b></span></div>
+        <div class="stat"><span class="stat-label">COINS</span><span class="stat-val">🪙 <b id="hud-coins">0</b></span></div>
+      </div>
+
+      <div class="hud-objective"><span id="hud-obj-label"></span><b id="hud-obj-dist"></b></div>
+      <canvas id="minimap" width="170" height="110" aria-label="Map"></canvas>
+
+      <div id="hud-coach" class="coach hidden">
+        <div class="coach-top"><span id="coach-step"></span><button id="coach-skip" class="link">Skip tutorial</button></div>
+        <h3 id="coach-title"></h3>
+        <p id="coach-text"></p>
+        <p id="coach-why" class="fine"></p>
+      </div>
+
+      <div id="hud-tip" class="tip hidden" role="status">
+        <b id="tip-title"></b>
+        <p id="tip-text"></p>
+        <button id="tip-close" class="link">OK</button>
+      </div>
+
+      <div id="hud-toast" class="toast hidden" role="status"></div>
+      <div id="hud-hint" class="hint hidden"></div>
+
+      <div class="controls">
+        <div id="stick" class="stick" aria-label="Move stick"><div id="knob" class="knob"></div></div>
+        <div id="throttle-bar" class="throttle" aria-label="Speed">
+          <span>SPEED</span>
+          <button data-throttle="0.25">25%</button>
+          <button data-throttle="0.5">50%</button>
+          <button data-throttle="0.75">75%</button>
+          <button data-throttle="1">100%</button>
+        </div>
+        <div class="alt-buttons">
+          <button id="btn-up" aria-label="Climb">▲</button>
+          <button id="btn-down" aria-label="Descend">▼</button>
+        </div>
+        <button id="btn-action" class="action">PICK UP</button>
+      </div>
+      <p class="keys-help">W A S D move · E / Q climb / descend · 1-4 speed · Space action · R battery swap · Esc pause</p>
+    </div>
+
+    <div id="ui-root" class="hidden"></div>
+    <div id="modal-root" class="hidden"></div>
+  </div>
+  <noscript>DroneDash needs JavaScript to run.</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
